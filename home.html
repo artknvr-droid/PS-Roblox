@@ -1,104 +1,231 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS Roblox - Home</title>
+<title>PS ROBLOX - Home</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-    margin: 0;
-    background: #111318;
-    color: white;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  background: #101510;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
 
 header {
-    height: 70px;
-    background: #191c23;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 25px;
-    border-bottom: 1px solid #30343e;
+  height: 72px;
+  background: #17231a;
+  border-bottom: 1px solid #29452e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #ff3038;
+  font-size: 26px;
+  font-weight: 900;
+  color: #63e879;
+}
+
+.user {
+  background: #253b29;
+  padding: 11px 17px;
+  border-radius: 20px;
+  color: #b7ffc0;
 }
 
 .layout {
-    display: flex;
-    min-height: calc(100vh - 70px);
+  display: flex;
+  min-height: calc(100vh - 72px);
 }
 
 nav {
-    width: 220px;
-    background: #191c23;
-    padding: 25px 15px;
+  width: 225px;
+  flex-shrink: 0;
+  background: #17231a;
+  padding: 25px 14px;
+  border-right: 1px solid #29452e;
+}
+
+.nav-title {
+  color: #829986;
+  font-size: 12px;
+  padding: 10px 14px;
+  font-weight: bold;
 }
 
 nav a {
-    display: block;
-    color: #ddd;
-    text-decoration: none;
-    padding: 15px;
-    margin-bottom: 8px;
-    border-radius: 9px;
+  display: block;
+  color: #c9d6cb;
+  text-decoration: none;
+  padding: 15px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  transition: .2s;
 }
 
 nav a:hover, nav a.active {
-    background: #30343e;
-    color: white;
+  background: #285d34;
+  color: white;
 }
 
 main {
-    padding: 35px;
-    flex: 1;
-}
-
-h1 { font-size: 32px; }
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 18px;
-    margin-top: 30px;
-}
-
-.card {
-    background: #20242d;
-    border: 1px solid #343945;
-    padding: 25px;
-    border-radius: 14px;
-}
-
-.card h2 {
-    font-size: 17px;
-    color: #aaa;
-}
-
-.number {
-    font-size: 32px;
-    font-weight: bold;
-    margin-top: 15px;
+  padding: 30px;
+  flex: 1;
+  min-width: 0;
 }
 
 .welcome {
-    background: linear-gradient(120deg, #a51d29, #29202a);
-    padding: 30px;
-    border-radius: 15px;
+  background:
+    radial-gradient(circle at 85% 20%, #5abf69, transparent 35%),
+    linear-gradient(120deg, #174d28, #18351e);
+  padding: 38px;
+  border: 1px solid #398c4a;
+  border-radius: 18px;
 }
 
-max-width:650px {
-    nav { width: 75px; padding: 12px 5px; }
-    nav a { font-size: 0; text-align: center; }
-    nav a span { font-size: 22px; }
-    main { padding: 18px; }
+.welcome h1 {
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.welcome p {
+  color: #d3f5d8;
+}
+
+.tag {
+  display: inline-block;
+  color: #baffc4;
+  background: #245c30;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+h2.section-title {
+  margin-top: 35px;
+  font-size: 23px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #1b291e;
+  border: 1px solid #304a35;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.card h2 {
+  font-size: 15px;
+  color: #a9c5ad;
+  margin: 0;
+}
+
+.number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #70eb86;
+  margin-top: 15px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.game {
+  background: #1b291e;
+  border: 1px solid #304a35;
+  border-radius: 14px;
+  padding: 25px;
+  min-height: 145px;
+}
+
+.game-icon {
+  font-size: 35px;
+}
+
+.game h3 {
+  margin-bottom: 5px;
+}
+
+.game p {
+  color: #a9b8ab;
+  font-size: 13px;
+}
+
+.game a {
+  display: inline-block;
+  color: #7aee8e;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+footer {
+  color: #829986;
+  padding: 30px 0 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .layout {
+    display: block;
+  }
+
+  nav {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid #29452e;
+  }
+
+  .nav-title {
+    display: none;
+  }
+
+  nav a {
+    flex-shrink: 0;
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 18px;
+  }
+
+  .welcome {
+    padding: 24px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  header {
+    padding: 0 15px;
+  }
 }
 </style>
 </head>
@@ -106,57 +233,103 @@ max-width:650px {
 <body>
 
 <header>
-    <div class="logo">PS ROBLOX</div>
-    <div id="username">User</div>
+  <div class="logo">PS ROBLOX</div>
+  <div class="user" id="username">Guest</div>
 </header>
 
 <div class="layout">
 
 <nav>
-    <a href="home.html" class="active"><span>🏠</span> Home</a>
-    <a href="friends.html"><span>👥</span> Friends</a>
-    <a href="profile.html"><span>👤</span> Profile</a>
-    <a href="games.html"><span>🎮</span> Games</a>
+  <div class="nav-title">MAIN MENU</div>
+  <a href="home.html" class="active">🏠 Home</a>
+  <a href="games.html">🎮 Games</a>
+  <a href="friends.html">👥 Friends</a>
+  <a href="profile.html">👤 Profile</a>
 </nav>
 
 <main>
 
-<div class="welcome">
-    <h1>Welcome to PS Roblox!</h1>
-    <p>Play, create and hang out with your friends.</p>
-</div>
+<section class="welcome">
+  <div class="tag">WELCOME TO PS ROBLOX</div>
+  <h1 id="welcomeTitle">Welcome!</h1>
+  <p>Play, create, and hang out with your friends.</p>
+</section>
+
+<h2 class="section-title">Your PS ROBLOX</h2>
 
 <div class="cards">
 
-    <div class="card">
-        <h2>👥 Users online</h2>
-        <div class="number" id="online">0</div>
-    </div>
+  <div class="card">
+    <h2>👥 Users online</h2>
+    <div class="number">—</div>
+  </div>
 
-    <div class="card">
-        <h2>🏠 People in rooms</h2>
-        <div class="number" id="rooms">0</div>
-    </div>
+  <div class="card">
+    <h2>🏠 People in rooms</h2>
+    <div class="number">—</div>
+  </div>
 
-    <div class="card">
-        <h2>👤 My Profile</h2>
-        <div class="number">1</div>
-    </div>
+  <div class="card">
+    <h2>👤 My Profile</h2>
+    <div class="number">1</div>
+  </div>
 
-    <div class="card">
-        <h2>🎮 Games</h2>
-        <div class="number">0</div>
-    </div>
+  <div class="card">
+    <h2>🎮 Games</h2>
+    <div class="number">0</div>
+  </div>
 
 </div>
+
+<h2 class="section-title">Discover Games</h2>
+
+<div class="games">
+
+  <div class="game">
+    <div class="game-icon">🌱</div>
+    <h3>Planted a Grow</h3>
+    <p>Grow your own amazing farm.</p>
+    <a href="games.html">Explore →</a>
+  </div>
+
+  <div class="game">
+    <div class="game-icon">🥚</div>
+    <h3>Steal An Egg</h3>
+    <p>Discover eggs and collect pets.</p>
+    <a href="games.html">Explore →</a>
+  </div>
+
+  <div class="game">
+    <div class="game-icon">🏙️</div>
+    <h3>Coming Soon</h3>
+    <p>More PS ROBLOX games are coming.</p>
+    <a href="games.html">Explore →</a>
+  </div>
+
+</div>
+
+<footer>
+  © 2027 PS ROBLOX. All rights reserved.
+</footer>
 
 </main>
 </div>
 
 <script>
-const user = localStorage.getItem("ps_username");
+const username =
+  sessionStorage.getItem("psUsername") ||
+  localStorage.getItem("ps_username") ||
+  "Guest";
+
+const displayName =
+  sessionStorage.getItem("psDisplayName") ||
+  username;
+
 document.getElementById("username").textContent =
-    user || "Guest";
+  "👤 " + displayName;
+
+document.getElementById("welcomeTitle").textContent =
+  "Welcome, " + displayName + "!";
 </script>
 
 </body>
