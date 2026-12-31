@@ -244,7 +244,7 @@ footer {
   <a href="home.html" class="active">🏠 Home</a>
   <a href="games.html">🎮 Games</a>
   <a href="friends.html">👥 Friends</a>
-  <a href="profile.html">👤 Profile</a>
+<a id="profileLink" href="profile.html">👤 Profile</a>
 </nav>
 
 <main>
@@ -317,9 +317,39 @@ footer {
 
 <script>
 const username =
+  localStorage.getItem("psUsername") ||
   sessionStorage.getItem("psUsername") ||
-  localStorage.getItem("ps_username") ||
   "Guest";
+
+const displayName =
+  localStorage.getItem("psDisplayName") ||
+  sessionStorage.getItem("psDisplayName") ||
+  username;
+
+let userId = localStorage.getItem("psUserId");
+
+if (!userId && username !== "Guest") {
+  userId = String(
+    Number(localStorage.getItem("psNextUserId") || "505")
+  );
+
+  localStorage.setItem("psUserId", userId);
+  localStorage.setItem("psNextUserId", String(Number(userId) + 1));
+}
+
+document.getElementById("username").textContent =
+  "👤 " + displayName;
+
+document.getElementById("welcomeTitle").textContent =
+  "Welcome, " + displayName + "!";
+
+const profileCard = document.querySelector(
+  ".card:nth-child(3) .number"
+);
+
+if (profileCard) {
+  profileCard.textContent = userId || "—";
+}
 
 const displayName =
   sessionStorage.getItem("psDisplayName") ||
