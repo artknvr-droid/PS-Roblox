@@ -252,8 +252,15 @@ for (let i = 2013; i >= 1950; i--) {
 
 function showLogin(e) {
   e.preventDefault();
+
   document.getElementById("signup").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
+
+  const savedUsername = localStorage.getItem("psUsername");
+
+  if (savedUsername) {
+    document.getElementById("loginUsername").value = savedUsername;
+  }
 }
 
 function showSignup(e) {
