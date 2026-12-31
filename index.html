@@ -1,14 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PS Roblox - Create Account</title>
+<title>PS ROBLOX - Create Account</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,28 +24,25 @@ body {
 
 .left {
   width: 55%;
-  padding: 35px 6%;
+  padding: 30px;
+  max-width: 950px;
+  margin: auto;
   background: #15151b;
 }
 
 .logo {
   font-size: 30px;
   font-weight: 900;
-  margin-bottom: 45px;
+  margin-bottom: 40px;
 }
 
-.logo span {
-  color: #ff3535;
-}
+.logo span { color: #ff3535; }
 
-h1 {
-  font-size: 42px;
-  margin-bottom: 10px;
-}
+h1 { font-size: 40px; margin-bottom: 10px; }
 
 .subtitle {
   color: #aaa;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 label {
@@ -58,7 +54,7 @@ label {
 
 input, select {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   background: #20232d;
   border: 1px solid #444957;
   border-radius: 9px;
@@ -72,7 +68,7 @@ input:focus, select:focus {
 
 .birthday {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -89,14 +85,7 @@ button {
   margin-top: 22px;
 }
 
-button:hover {
-  background: #d82020;
-}
-
-.discord {
-  background: #34394c;
-  margin-top: 0;
-}
+button:hover { background: #d82020; }
 
 .login {
   text-align: center;
@@ -121,13 +110,8 @@ button:hover {
   padding: 25px;
 }
 
-.right h2 {
-  font-size: 48px;
-}
-
-.right p {
-  color: #ddd;
-}
+.right h2 { font-size: 46px; }
+.right p { color: #ddd; }
 
 .message {
   color: #ff7777;
@@ -135,27 +119,17 @@ button:hover {
   margin-top: 15px;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
-max-width: 750px {
-  .right {
-    display: none;
-  }
-  .left {
-    width: 100%;
-    padding: 25px;
-  }
-  h1 {
-    font-size: 34px;
-  }
+@media (max-width: 750px) {
+  .right { display: none; }
+  .left { width: 100%; padding: 25px; }
+  h1 { font-size: 34px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <div class="left">
@@ -168,11 +142,6 @@ max-width: 750px {
 <p class="subtitle">
 Play, create, and hang out with your friends.
 </p>
-
-<label>Discord</label>
-<button class="discord" onclick="alert('Discord linking coming soon!')">
-🎮 Link Discord
-</button>
 
 <form id="registerForm">
 
@@ -204,20 +173,28 @@ Play, create, and hang out with your friends.
 </div>
 
 <label>Username</label>
-<input id="username" placeholder="Don't use your real name" required maxlength="20">
+<input id="username"
+placeholder="Choose a username"
+required minlength="3" maxlength="20"
+pattern="[A-Za-z0-9_]+">
 
 <label>Display name optional</label>
-<input id="displayName" placeholder="What your friends see" maxlength="30">
+<input id="displayName"
+placeholder="What your friends see"
+maxlength="30">
 
 <label>Password</label>
-<input id="password" type="password" placeholder="At least 8 characters" required minlength="8">
+<input id="password" type="password"
+placeholder="At least 8 characters"
+required minlength="8">
 
 <label>Confirm password</label>
-<input id="confirmPassword" type="password" placeholder="Confirm your password" required>
+<input id="confirmPassword" type="password"
+placeholder="Confirm your password" required>
 
 <button type="submit">Sign up</button>
 
-<p id="message" class="message"></p>
+<p id="message" class="message" role="status"></p>
 
 </form>
 
@@ -225,39 +202,37 @@ Play, create, and hang out with your friends.
 Already have an account?
 <a href="#" onclick="showLogin(event)">Log in</a>
 </div>
-
 </section>
 
 <section id="login" class="hidden">
 
 <h1>Welcome back!</h1>
-<p class="subtitle">Log in to PS Roblox.</p>
+<p class="subtitle">Log in to PS ROBLOX.</p>
+
+<form id="loginForm">
 
 <label>Username</label>
-<input placeholder="Your username">
+<input id="loginUsername" required>
 
 <label>Password</label>
-<input type="password" placeholder="Your password">
+<input id="loginPassword" type="password" required>
 
-<button onclick="alert('Login backend coming soon!')">Log in</button>
+<button type="submit">Log in</button>
+<p id="loginMessage" class="message" role="status"></p>
+
+</form>
 
 <div class="login">
-<a href="#"
-
-
-onclick="showSignup(event)">Create account</a>
+<a href="#" onclick="showSignup(event)">Create account</a>
 </div>
 
 </section>
-
 </div>
 
 <div class="right">
 <div>
-<h2>PLAY.
-CREATE.
-CONNECT.</h2>
-<p>Welcome to the PS Roblox universe.</p>
+<h2>PLAY. CREATE. CONNECT.</h2>
+<p>Welcome to the PS ROBLOX universe.</p>
 </div>
 </div>
 
@@ -267,30 +242,13 @@ CONNECT.</h2>
 const day = document.getElementById("day");
 const year = document.getElementById("year");
 
-for(let i=1; i<=31; i++) {
-  day.add(new Option(i,i));
+for (let i = 1; i <= 31; i++) {
+  day.add(new Option(i, i));
 }
 
-for(let i=2014; i>=1950; i--) {
-  year.add(new Option(i,i));
+for (let i = 2013; i >= 1950; i--) {
+  year.add(new Option(i, i));
 }
-
-document.getElementById("registerForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const password = document.getElementById("password").value;
-  const confirm = document.getElementById("confirmPassword").value;
-  const message = document.getElementById("message");
-
-  if(password !== confirm) {
-    message.textContent = "Passwords do not match!";
-    return;
-  }
-
-  message.textContent =
-    "Registration UI ready! Connect Supabase Auth to create your account.";
-});
 
 function showLogin(e) {
   e.preventDefault();
@@ -303,6 +261,60 @@ function showSignup(e) {
   document.getElementById("login").classList.add("hidden");
   document.getElementById("signup").classList.remove("hidden");
 }
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const displayName =
+    document.getElementById("displayName").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm =
+    document.getElementById("confirmPassword").value;
+  const message = document.getElementById("message");
+
+  message.textContent = "";
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match!";
+    return;
+  }
+
+  const month = document.getElementById("month").selectedIndex;
+  const selectedDay = Number(day.value);
+  const selectedYear = Number(year.value);
+
+  const birthday = new Date(selectedYear, month - 1, selectedDay);
+
+  if (
+    birthday.getFullYear() !== selectedYear ||
+    birthday.getMonth() !== month - 1 ||
+    birthday.getDate() !== selectedDay
+  ) {
+    message.textContent = "Please enter a valid birthday.";
+    return;
+  }
+
+  // Store profile information only, never the password.
+  sessionStorage.setItem("psUsername", username);
+  sessionStorage.setItem(
+    "psDisplayName",
+    displayName || username
+  );
+
+  // Demo navigation. Real account authentication
+  // must be connected before production.
+  window.location.href = "home.html";
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("loginMessage").textContent =
+    "Login authentication is not connected yet. Connect Supabase Auth to continue.";
+});
 </script>
 
 </body>
