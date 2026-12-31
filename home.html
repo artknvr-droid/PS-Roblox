@@ -337,29 +337,52 @@ if (!userId && username !== "Guest") {
   localStorage.setItem("psNextUserId", String(Number(userId) + 1));
 }
 
-document.getElementById("username").textContent =
-  "👤 " + displayName;
 
-document.getElementById("welcomeTitle").textContent =
-  "Welcome, " + displayName + "!";
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-const profileCard = document.querySelector(
-  ".card:nth-child(3) .number"
-);
+  // Load saved account
+  const username = localStorage.getItem("psUsername") || "Guest";
+  const displayName =
+    localStorage.getItem("psDisplayName") || username;
 
-if (profileCard) {
-  profileCard.textContent = userId || "—";
-}
+  // Display account name
+  document.getElementById("username").textContent =
+    "👤 " + username;
 
-const displayName =
-  sessionStorage.getItem("psDisplayName") ||
-  username;
+  document.getElementById("welcomeTitle").textContent =
+    "Welcome, " + displayName + "!";
 
-document.getElementById("username").textContent =
-  "👤 " + displayName;
+  // Assign a demo user ID
+  let userId = localStorage.getItem("psUserId");
 
-document.getElementById("welcomeTitle").textContent =
-  "Welcome, " + displayName + "!";
+  if (!userId && username !== "Guest") {
+    userId = localStorage.getItem("psNextUserId") || "505";
+
+    localStorage.setItem("psUserId", userId);
+    localStorage.setItem(
+      "psNextUserId",
+      String(Number(userId) + 1)
+    );
+  }
+
+  // Show user ID
+  const profileCard = document.querySelector(
+    ".card:nth-child(3) .number"
+  );
+
+  if (profileCard) {
+    profileCard.textContent = userId || "—";
+  }
+
+  // Profile page link
+  const profileLink = document.getElementById("profileLink");
+
+  if (profileLink && userId) {
+    profileLink.href = "profile.html?id=" + userId;
+  }
+
+});
 </script>
 
 </body>
