@@ -250,6 +250,8 @@ for (let i = 2013; i >= 1950; i--) {
   year.add(new Option(i, i));
 }
 
+
+// Fill in the saved username when opening Login
 function showLogin(e) {
   e.preventDefault();
 
@@ -263,11 +265,26 @@ function showLogin(e) {
   }
 }
 
-function showSignup(e) {
+// Handle login button
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
   e.preventDefault();
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("signup").classList.remove("hidden");
-}
+
+  const username =
+    document.getElementById("loginUsername").value.trim();
+
+  const message = document.getElementById("loginMessage");
+  const savedUsername = localStorage.getItem("psUsername");
+
+  if (!savedUsername || username !== savedUsername) {
+    message.textContent = "Username not found. Please create an account.";
+    return;
+  }
+
+  message.textContent =
+    "Login is not connected yet. Secure password authentication is required.";
+});
+
 
 
 document.getElementById("registerForm")
